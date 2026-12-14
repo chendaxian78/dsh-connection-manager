@@ -15,6 +15,18 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 截图来自 DSH `0.2.2-rc.5`、1440 px 宽、中文界面。当前所在层与子页记在 `localStorage`，下次打开还在原处；切换作用域时若同一类型存在，就停在那个类型上，方便对照。
 
+## 跨类型搜索
+
+页面顶部一个搜索框，跨越用户与系统两层、四类对象：
+
+- 说类型就跳转：输入「技能」「内置」「MCP」「智能体」「能力面」，第一行直接给出跳转入口。
+- 说名字就定位：输入 `market`，命中 `dsh-market-autogroup`，点进去自动切到用户插件并把关键词填进该页搜索框。
+- 说一句话也行：「系统自带的插件」会先给「系统内置插件」，再给「用户插件」。
+
+索引只含名称与包自带简介，最多 12 条；不读文件、不装东西。中文简介仍由客户端词典渲染，因此内置包的英文简介不参与搜索。
+
+![跨类型搜索：说类型就跳转](docs/screenshots/search-sections.png)
+
 ## 两层，四个类型
 
 | 层 | 子页 | 管什么 |
@@ -78,10 +90,10 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.6.0.tgz`，然后：
+从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.0.tgz`，然后：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.6.0.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.0.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
@@ -91,7 +103,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 git clone https://github.com/chendaxian78/dsh-connection-manager.git
 cd dsh-connection-manager
 npm pack
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.6.0.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.0.tgz
 ```
 
 要求 DSH `0.2.2-rc.5`、Node ≥ 24.9。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
@@ -109,7 +121,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connecti
 | MCP 往返 | `fs-notes` 启用（连接中）→ 停用（已停用）；启停、重启、删除只在用户层，系统层只留测试 |
 | 智能体 | `standard → minimal → standard` 默认切换成功并还原 |
 | 作用域记忆 | 切到系统后刷新，仍停在系统；`localStorage` 记录 `system / builtin` |
-| 单测 | 28/28（技能 frontmatter 与 icon、MCP 状态/base-user 归属/icon、Agent 默认/行组成/icon、内置隔离、市场双形态等） |
+| 单测 | 34/34（技能 frontmatter 与 icon、MCP 状态/base-user 归属/icon、Agent 默认/行组成/icon、内置隔离、市场双形态、搜索评分与类型跳转） |
 
 ## 已知局限
 
@@ -123,10 +135,10 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connecti
 ## 开发
 
 ```bash
-npm test    # node --test；28 个用例
+npm test    # node --test；34 个用例
 ```
 
-`lib/index.js` 扫描与能力面路由，`lib/manage.js` 插件管理读模型与快照，`lib/connections.js` 技能 / MCP / 智能体清单、归属判定与写入口，`lib/client.js` 两层 UI 与侧栏入口。无构建步骤。
+`lib/index.js` 扫描与能力面路由，`lib/manage.js` 插件管理读模型与快照，`lib/connections.js` 技能 / MCP / 智能体清单、归属判定与写入口，`lib/client.js` 两层 UI、侧栏入口与搜索面板，`lib/search.js` 名称索引与类型跳转。无构建步骤。
 
 ## 贡献
 
