@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-14
+
+- 新增左侧栏入口「连接管理」，位于「插件」与「自动化任务」之间；打开为独立整页，带标题与一句说明。
+- 官方 Plugins 页的同名页签保留，两个入口共用同一份清单与 `localStorage` 记忆。
+- 包名从 `dsh-plugin-console` 改为 `dsh-connection-manager`，避开 npm 同名项目；loader 行 id 仍为 `plugin-console`。
+- 侧栏图标为三节点连接图；页面布局、列表/网格、用户/系统分层不变。
+
+
 ## 0.5.3 — 2026-12-14
 
 - 新增列表 / 网格视图切换，选择持久化到 `localStorage`。

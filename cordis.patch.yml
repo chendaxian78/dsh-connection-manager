@@ -1,11 +1,11 @@
-# dsh-plugin-console bundle patch.
+# dsh-connection-manager bundle patch.
 # One host row mounts /plugin-console on the web server; the browser half reaches
 # the Plugins page through the package's dsh.client manifest, not through this row.
 # The row id must stay unique across every bundle layer: a duplicate id makes the
 # profile refuse to start ("duplicate loader entry id").
 - insert:
     - id: plugin-console
-      name: dsh-plugin-console
+      name: dsh-connection-manager
       config:
         scan: true
         maxScanBytes: 3000000

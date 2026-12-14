@@ -1,11 +1,13 @@
-# dsh-plugin-console
+# dsh-connection-manager
 
-[![test](https://github.com/chendaxian78/dsh-plugin-console/actions/workflows/ci.yml/badge.svg)](https://github.com/chendaxian78/dsh-plugin-console/actions/workflows/ci.yml)
+[![test](https://github.com/chendaxian78/dsh-connection-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/chendaxian78/dsh-connection-manager/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务器与智能体收在同一个宿主页签里。页面先分**用户**与**系统**两层，每层再按类型切子页；两类对象不会出现在同一张清单里。
+DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务器与智能体收在同一个页面里。页面先分**用户**与**系统**两层，每层再按类型切子页；两类对象不会出现在同一张清单里。
 
-装完在官方 Plugins 页多出一个页签：**连接管理**。
+装完在**左侧栏**多出一个入口：**连接管理**，位置在「插件」与「自动化任务」之间。官方 Plugins 页仍保留同名页签，从任意一边进入都是同一份清单。
+
+![左侧栏入口与用户插件列表](docs/screenshots/sidebar-entry.png)
 
 | 用户插件 | 系统内置插件 | 用户技能 |
 |---|---|---|
@@ -76,23 +78,25 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-从 [Releases](https://github.com/chendaxian78/dsh-plugin-console/releases) 下载 `dsh-plugin-console-0.5.3.tgz`，然后：
+从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.6.0.tgz`，然后：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-plugin-console-0.5.3.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.6.0.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
 也可以从源码打包：
 
 ```bash
-git clone https://github.com/chendaxian78/dsh-plugin-console.git
-cd dsh-plugin-console
+git clone https://github.com/chendaxian78/dsh-connection-manager.git
+cd dsh-connection-manager
 npm pack
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-plugin-console-0.5.3.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.6.0.tgz
 ```
 
 要求 DSH `0.2.2-rc.5`、Node ≥ 24.9。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
+
+旧包名 `dsh-plugin-console` 与 npm 上他人项目重名，从 0.6.0 起改为 `dsh-connection-manager`；升级时先移除旧包，再把 profile `dsh.profile.bundles` 里的旧名替换成新名。
 
 ## 实测（0.2.2-rc.5 / Node 24.23.0 / 1440×1024 / zh-CN）
 
@@ -114,7 +118,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-plugin-c
 - 智能体预设的行组成只读；「设为默认」不影响正在运行的会话。
 - 系统 MCP 当前来自安装默认与插件注册；默认 DSH 安装里可能为空，页面会明确写「没有系统提供的 MCP 服务器」。
 - 内置插件的行级开关不开放（bundle 级开放且带确认）；要关某一行，直接编辑 `cordis.patch.yml`。
-- npm 上 `dsh-plugin-console` 已被他人占用（v0.3.2），发布前必须改名或加 scope；本地安装不受影响。
+- 0.6.0 已改名 `dsh-connection-manager`；旧名 `dsh-plugin-console` 仍被他人占用，不要用旧名安装。
 
 ## 开发
 
@@ -122,7 +126,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-plugin-c
 npm test    # node --test；28 个用例
 ```
 
-`lib/index.js` 扫描与能力面路由，`lib/manage.js` 插件管理读模型与快照，`lib/connections.js` 技能 / MCP / 智能体清单、归属判定与写入口，`lib/client.js` 两层 UI。无构建步骤。
+`lib/index.js` 扫描与能力面路由，`lib/manage.js` 插件管理读模型与快照，`lib/connections.js` 技能 / MCP / 智能体清单、归属判定与写入口，`lib/client.js` 两层 UI 与侧栏入口。无构建步骤。
 
 ## 贡献
 
@@ -130,4 +134,4 @@ npm test    # node --test；28 个用例
 
 ## License
 
-MIT © 2026 dsh-plugin-console contributors
+MIT © 2026 dsh-connection-manager contributors

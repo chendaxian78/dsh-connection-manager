@@ -9,8 +9,8 @@
 ## 开发与测试
 
 ```bash
-git clone https://github.com/chendaxian78/dsh-plugin-console.git
-cd dsh-plugin-console
+git clone https://github.com/chendaxian78/dsh-connection-manager.git
+cd dsh-connection-manager
 npm test
 ```
 
@@ -20,7 +20,7 @@ npm test
 
 ```bash
 npm pack
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-plugin-console-0.5.3.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.6.0.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
