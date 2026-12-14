@@ -1,0 +1,61 @@
+# ---- 通用 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.idea/
+.vscode/
+.opensource/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.so
+*.pyd
+
+# ---- Node ----
+node_modules/
+.next/
+.nuxt/
+dist/
+out/
+.cache/
+*.tsbuildinfo
+
+# ---- 数据与本地配置 ----
+.env
+.env.*
+!.env.example
+config.local.*
+credentials.*
+*.sqlite
+*.db
+data/
+output/
+models/
+*.ckpt
+*.safetensors
+
+# ---- 大文件与产物 ----
+*.zip
+*.tar.gz
+*.dmg
+*.exe
+*.AppImage
+
+*.tgz

@@ -1,0 +1,1 @@
+{"name":"fixture","main":"lib/index.js","exports":{".":"./lib/index.js","./client":"./lib/client.js"}}

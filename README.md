@@ -1,0 +1,133 @@
+# dsh-plugin-console
+
+[![test](https://github.com/chendaxian78/dsh-plugin-console/actions/workflows/ci.yml/badge.svg)](https://github.com/chendaxian78/dsh-plugin-console/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务器与智能体收在同一个宿主页签里。页面先分**用户**与**系统**两层，每层再按类型切子页；两类对象不会出现在同一张清单里。
+
+装完在官方 Plugins 页多出一个页签：**连接管理**。
+
+| 用户插件 | 系统内置插件 | 用户技能 |
+|---|---|---|
+| ![用户插件](docs/screenshots/user-grid.png) | ![系统内置插件](docs/screenshots/system-grid.png) | ![用户技能](docs/screenshots/user-skills-grid.png) |
+
+截图来自 DSH `0.2.2-rc.5`、1440 px 宽、中文界面。当前所在层与子页记在 `localStorage`，下次打开还在原处；切换作用域时若同一类型存在，就停在那个类型上，方便对照。
+
+## 两层，四个类型
+
+| 层 | 子页 | 管什么 |
+|---|---|---|
+| 用户 | 插件 | 通过 `dsh plugin add` 装进 profile 的包 |
+| 用户 | 技能 | 用户根与项目根的 `SKILL.md` |
+| 用户 | MCP | 用户 Settings 补丁里配置的服务器 |
+| 用户 | 智能体 | 自己声明、带名字的 Agent 预设 |
+| 系统 | 内置插件 | 构成 DSH 本身的 24 个 bundle（8 核心 / 16 可选） |
+| 系统 | 技能 | 安装自带的虚拟技能 / 包内技能，只读 |
+| 系统 | MCP | 安装自带或插件注册的服务器，只读，只能测连通 |
+| 系统 | 智能体 | 安装自带的 standard / ptc / minimal / cordis |
+| 系统 | 能力面 | 每一行注册了什么：工具、命令、提示词段、路由、UI 槽位 |
+
+层级由数据来源判定，不靠用户手选：
+
+| 类型 | 判为「用户」 | 判为「系统」 |
+|---|---|---|
+| 插件 | `bundle.installed === true` | `bundle.installed !== true` |
+| 技能 | 路径在四个技能根内，且不在 `node_modules` | `source: bundled`、虚拟 provider、包内路径 |
+| MCP | 键只出现在 Settings 的 `user.servers` | 键出现在 `base.servers`，或运行期由插件 `register()` |
+| 智能体 | 预设发布了自己的 `name` | 四个 shipped id 且没有发布 `name` |
+
+## 动作按层收紧
+
+| 类型 | 用户层 | 系统层 |
+|---|---|---|
+| 插件 | 卸载、更新、启停、搜同款 | 只有启停；每次确认，核心 bundle 手打包名，改前快照 |
+| 技能 | 启用 / 停用 | 无动作，标「内置 · 只读」 |
+| MCP | 启停、重启、测试、删除 | 只有测试 |
+| 智能体 | 设为默认、详情 | 设为默认、详情；预设本身与行组成只读 |
+
+每张卡仍然只有图标、名字、一句话说明和动作；列表视图约 53 px，长名与长简介单行省略。
+
+顶部有「列表 / 网格」切换，选择记在 `localStorage`（`dsh-plugin-console:layout`），重启 DSH 后仍保持。网格视图按 `minmax(310px, 1fr)` 自适应 2–3 列：图标与名称在左上，简介最多两行，动作统一落到底部；24 个内置插件一屏能扫到 9–12 个。
+
+## 中文简介与图标
+
+- **简介顺序**：市场目录的中文简介 → 包内 `descriptionZh` → 内置中文词典 → 包自带简介。系统内置的 24 个 bundle 和 4 个 office 技能全部有中文文案；用户插件如果只提供英文简介，会保留原文，不机器翻译。
+- **图标顺序**：市场目录 `icon` → 包内 `icon` → 字母/首字兜底。市场图标只在非「同名包」时借用；本地 tgz / link 安装不会显示别人的图标。图标地址限定 `http(s)` 或 `data:image/*`，加载失败自动退回字母块。
+
+## 写操作落到哪
+
+- **插件**：官方 `PluginManager` 的 `setBundleEnabled` / `removeBundle` / `updateBundle` / `listVersions`，与官方页共用 profile 锁、原子写与回滚。内置 bundle 的启停要 `scope:"built-in"` + `acknowledge:true`，核心还要 `typed` 等于包名；卸载、更新、行级开关对内置一律 `403`。
+- **技能**：DSH 没有 per-skill 开关。停用 = 把目录或 `.md` 移到 `<profile>/.plugin-console/skills/<source>-<name>/`，并在 `.plugin-console/skills.json` 记原路径；启用按记录移回。frontmatter 与正文不改，重启后仍有效。跨文件系统先复制再删除。
+- **MCP**：启停与删除用 `settings.mutate("mcp-manager", …)`，保留注释与 revision 检查；重启、测试走 `mcpManager.restart` / `probe`。测试只连接、列工具、关闭，不替换运行中的实例。
+- **智能体**：`settings.mutate("agent-preset-registry", selectedDefault)`，下一个新会话生效；行组成只读。
+
+## 怎么分出来
+
+- 技能根固定四个：项目 `.dsh/skills`、`.agents/skills`，用户 `~/.dsh/skills`、`~/.agents/skills`；目录包 `<name>/SKILL.md`，平铺包 `<name>.md`。注册表里没有文件的虚拟技能归系统。
+- MCP 读 `settings.describe({redactSecrets:true})`：`value` 是合并后的值，`base` 是安装默认，`user` 是用户补丁；按名字是否落在 `base.servers` 判断归属。同名被用户覆盖的服务器仍留在系统层，卡片标「已被用户覆盖」。
+- 智能体读 `agentPresets.list()`：shipped 预设不发布 `name`，自己命名的声明归用户；行数来自 `pluginInventory.list()`。
+- 系统插件数直接取 `listBundles()` 里 `installed !== true` 的条目，与用户插件互斥。
+
+## 与 DSH 市场目录对齐
+
+卡片上的标题、简介、分类、星标与「市场页」链接来自 DSH 市场目录，兼容社区目录 `awesome-dsh-plugin/plugins.json` 与 format-1 索引。连接键 npm 名优先，git 仓库分组兜底；本地 tgz / link 安装遇同名条目只标「同名包在市场」，不借他人简介与星标。
+
+目录只装饰、不决策：加载失败退回包自带简介；首次约 22 MB，归一化后存进 profile 的 `.plugin-console/catalog-index.json`（约 6.9 MB），24 小时内复用。搜同款先按市场分类 + 下载量，目录不可用退回 npm registry，最多 8 条，不安装任何东西。
+
+## 安装
+
+从 [Releases](https://github.com/chendaxian78/dsh-plugin-console/releases) 下载 `dsh-plugin-console-0.5.3.tgz`，然后：
+
+```bash
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-plugin-console-0.5.3.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
+```
+
+也可以从源码打包：
+
+```bash
+git clone https://github.com/chendaxian78/dsh-plugin-console.git
+cd dsh-plugin-console
+npm pack
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-plugin-console-0.5.3.tgz
+```
+
+要求 DSH `0.2.2-rc.5`、Node ≥ 24.9。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
+
+## 实测（0.2.2-rc.5 / Node 24.23.0 / 1440×1024 / zh-CN）
+
+| 项目 | 结果 |
+|---|---|
+| 两层计数 | 用户 2 插件 / 2 技能 / 2 MCP / 0 智能体；系统 24 插件 / 4 技能 / 0 MCP / 4 智能体 |
+| 系统技能 | 4 个 `office` 虚拟技能，0 个动作按钮，全部「内置 · 只读」；简介为中文 |
+| 系统插件 | 24 卡（8 核心 / 16 可选）；简介全部中文，字母图标兜底；核心确认门仍要求手打包名 |
+| 技能往返 | `demo-notes` 停用 → 卡变「已停用」→ 启用原位恢复，内容不变 |
+| MCP 往返 | `fs-notes` 启用（连接中）→ 停用（已停用）；启停、重启、删除只在用户层，系统层只留测试 |
+| 智能体 | `standard → minimal → standard` 默认切换成功并还原 |
+| 作用域记忆 | 切到系统后刷新，仍停在系统；`localStorage` 记录 `system / builtin` |
+| 单测 | 28/28（技能 frontmatter 与 icon、MCP 状态/base-user 归属/icon、Agent 默认/行组成/icon、内置隔离、市场双形态等） |
+
+## 已知局限
+
+- 技能停用是移动目录，不是官方 API；同名技能跨两个根只记一条停放记录，恢复回原路径。
+- MCP 不提供新增服务器表单，新增仍走官方 Settings 的 MCP 页。
+- 智能体预设的行组成只读；「设为默认」不影响正在运行的会话。
+- 系统 MCP 当前来自安装默认与插件注册；默认 DSH 安装里可能为空，页面会明确写「没有系统提供的 MCP 服务器」。
+- 内置插件的行级开关不开放（bundle 级开放且带确认）；要关某一行，直接编辑 `cordis.patch.yml`。
+- npm 上 `dsh-plugin-console` 已被他人占用（v0.3.2），发布前必须改名或加 scope；本地安装不受影响。
+
+## 开发
+
+```bash
+npm test    # node --test；28 个用例
+```
+
+`lib/index.js` 扫描与能力面路由，`lib/manage.js` 插件管理读模型与快照，`lib/connections.js` 技能 / MCP / 智能体清单、归属判定与写入口，`lib/client.js` 两层 UI。无构建步骤。
+
+## 贡献
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。提交前跑 `npm test`；UI 改动请附列表和网格两张截图。
+
+## License
+
+MIT © 2026 dsh-plugin-console contributors

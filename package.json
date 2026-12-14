@@ -1,0 +1,60 @@
+{
+  "name": "dsh-plugin-console",
+  "version": "0.5.3",
+  "description": "DSH 连接管理台：用户 / 系统两层视图，插件、技能、MCP 与智能体各自成页——启停、更新、卸载、搜同款与连通测试。",
+  "license": "MIT",
+  "author": "chendaxian78",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chendaxian78/dsh-plugin-console.git"
+  },
+  "homepage": "https://github.com/chendaxian78/dsh-plugin-console#readme",
+  "bugs": {
+    "url": "https://github.com/chendaxian78/dsh-plugin-console/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "plugin-manager",
+    "console",
+    "inspector",
+    "skills",
+    "mcp",
+    "agent-preset",
+    "manager"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24.9"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "descriptionZh": "DSH 连接管理台：按用户 / 系统两层管理插件、技能、MCP 与智能体，支持启停、更新、卸载、搜同款与连通测试。",
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzExMTgyNyIvPjxwYXRoIGQ9Ik0yMCAyMiBMMzIgNDIgTDQ0IDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMiIgcj0iNSIgZmlsbD0iIzYwYTVmYSIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iMjIiIHI9IjUiIGZpbGw9IiNhNzhiZmEiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQyIiByPSI1IiBmaWxsPSIjMzRkMzk5Ii8+PC9zdmc+"
+}
