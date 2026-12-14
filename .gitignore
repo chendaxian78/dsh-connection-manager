@@ -41,7 +41,6 @@ out/
 .env
 .env.*
 !.env.example
-config.local.*
 credentials.*
 *.sqlite
 *.db
