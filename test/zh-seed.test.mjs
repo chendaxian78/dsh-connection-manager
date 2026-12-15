@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ZH_SEED, readZhOverrides, zhDictionary } from "../lib/zh-seed.js";
+import { ZH_SEED, mcpHint, readZhOverrides, zhDictionary } from "../lib/zh-seed.js";
 
 function profileWith(file, body) {
   const dir = mkdtempSync(join(tmpdir(), "dsh-zh-"));
@@ -35,4 +35,11 @@ test("broken override file degrades to the seed", () => {
   assert.deepEqual(readZhOverrides(profile), {});
   assert.match(zhDictionary(profile)["dshmarket"], /[\u3400-\u9fff]/);
   rmSync(profile.dir, { recursive: true, force: true });
+});
+test("mcp hints cover the official servers and stay null for unknown ones", () => {
+  assert.match(mcpHint("fs-notes", "npx", ["-y", "@modelcontextprotocol/server-filesystem", "/tmp/notes"]), /文件/);
+  assert.match(mcpHint("github", "npx", ["-y", "@modelcontextprotocol/server-github"]), /GitHub/);
+  assert.match(mcpHint("search", "npx", ["-y", "@modelcontextprotocol/server-brave-search"]), /搜索/);
+  assert.equal(mcpHint("team-wiki", null, []), null);
+  assert.equal(mcpHint("", "node", ["custom.js"]), null);
 });

@@ -67,14 +67,15 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 - **简介顺序**：市场目录的中文简介 → 包内 `descriptionZh` → 种子词典 / profile 覆盖 → 内置中文词典 → 包自带中文简介。**卡片只显示中文**：英文原文不再当简介用，只保留在悬浮提示里；实在没有中文时显示「暂无中文简介」。
 - **种子词典**：`lib/zh-seed.js` 内置常见市场插件（dshmarket、better-sidebar、context、cost-meter、pet、prompt-forge-plus 等）的中文简介，市场目录那 22 MB 还没下载完也能立刻显示中文。
-- **profile 覆盖**：在 `<profile>/.plugin-console/zh.json` 写 `{"包名": "中文简介"}`，优先于种子词典，改完刷新即生效，不用重启。
+- **profile 覆盖**：在 `<profile>/.plugin-console/zh.json` 写 `{"名称": "中文简介"}`，插件与 MCP 都能覆盖，优先于种子词典，改完刷新即生效，不用重启。
+- **MCP 卡片**：同样只显示中文简介。常见服务按命令指纹识别；识别不了就写「本机 MCP 服务」「远程 MCP 服务」「由插件注册的 MCP 服务」。启动命令、URL 与路径不再上卡片。
 - **图标顺序**：市场目录 `icon` → 包内 `icon` → 字母/首字兜底。市场图标只在非「同名包」时借用；本地 tgz / link 安装不会显示别人的图标。图标地址限定 `http(s)` 或 `data:image/*`，加载失败自动退回字母块。
 
 ## 写操作落到哪
 
 - **插件**：官方 `PluginManager` 的 `setBundleEnabled` / `removeBundle` / `updateBundle` / `listVersions`，与官方页共用 profile 锁、原子写与回滚。内置 bundle 的启停要 `scope:"built-in"` + `acknowledge:true`，核心还要 `typed` 等于包名；卸载、更新、行级开关对内置一律 `403`。
 - **技能**：DSH 没有 per-skill 开关。停用 = 把目录或 `.md` 移到 `<profile>/.plugin-console/skills/<source>-<name>/`，并在 `.plugin-console/skills.json` 记原路径；启用按记录移回。frontmatter 与正文不改，重启后仍有效。跨文件系统先复制再删除。
-- **MCP**：启停与删除用 `settings.mutate("mcp-manager", …)`，保留注释与 revision 检查；重启、测试走 `mcpManager.restart` / `probe`。测试只连接、列工具、关闭，不替换运行中的实例。
+- **MCP**：启停与删除用 `settings.mutate("mcp-manager", …)`，保留注释与 revision 检查；重启、测试走 `mcpManager.restart` / `probe`。测试只连接、列工具、关闭，不替换运行中的实例。卡片只呈现中文简介，命令与路径留在数据层。
 - **智能体**：`settings.mutate("agent-preset-registry", selectedDefault)`，下一个新会话生效；行组成只读。
 
 ## 怎么分出来
@@ -92,10 +93,10 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.2.tgz`，然后：
+从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.3.tgz`，然后：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.2.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.3.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
@@ -105,7 +106,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 git clone https://github.com/chendaxian78/dsh-connection-manager.git
 cd dsh-connection-manager
 npm pack
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.2.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.3.tgz
 ```
 
 要求 DSH `0.2.2-rc.5`、Node ≥ 24.9。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
@@ -123,7 +124,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connecti
 | MCP 往返 | `fs-notes` 启用（连接中）→ 停用（已停用）；启停、重启、删除只在用户层，系统层只留测试 |
 | 智能体 | `standard → minimal → standard` 默认切换成功并还原 |
 | 作用域记忆 | 切到系统后刷新，仍停在系统；`localStorage` 记录 `system / builtin` |
-| 单测 | 38/38（技能 frontmatter 与 icon、MCP 状态/base-user 归属/icon、Agent 默认/行组成/icon、内置隔离、市场双形态、搜索评分与类型跳转、中文简介种子与覆盖文件） |
+| 单测 | 39/39（技能 frontmatter 与 icon、MCP 状态/base-user 归属/icon、Agent 默认/行组成/icon、内置隔离、市场双形态、搜索评分与类型跳转、中文简介种子与覆盖文件、MCP 命令识别） |
 
 ## 已知局限
 
@@ -137,7 +138,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connecti
 ## 开发
 
 ```bash
-npm test    # node --test；38 个用例
+npm test    # node --test；39 个用例
 ```
 
 `lib/index.js` 扫描与能力面路由，`lib/manage.js` 插件管理读模型与快照，`lib/connections.js` 技能 / MCP / 智能体清单、归属判定与写入口，`lib/client.js` 两层 UI、侧栏入口与搜索面板，`lib/search.js` 名称索引与类型跳转。无构建步骤。

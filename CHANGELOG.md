@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.3 — MCP 中文简介
+
+- MCP 卡片不再显示启动命令、URL 或路径，改为中文简介。
+- 常见 MCP 服务按命令指纹识别（filesystem / GitHub / fetch / memory / time / git / SQLite / PostgreSQL / Slack / Notion / 浏览器自动化 / Brave 搜索 / 分步推理）。
+- 识别不了的服务用中文简述兜底：本机 stdio 服务、远程 HTTP 服务、插件注册的服务。
+- `zh.json` 同样支持按 MCP 名称覆盖。
+- 单测 39/39。
+
+
 ## 0.7.2 — 默认网格
 
 - 首次打开改为网格视图；旧的「列表」记忆不再沿用（存储键升到 `dsh-plugin-console:layout:v2`），升级后能直接看到新默认。
