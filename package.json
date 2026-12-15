@@ -1,7 +1,7 @@
 {
   "name": "dsh-connection-manager",
-  "version": "0.7.6",
-  "description": "DSH 连接管理台：用户 / 系统两层视图，插件、技能、MCP 与智能体各自成页——启停、更新、卸载、搜同款与连通测试。",
+  "version": "0.7.7",
+  "description": "DSH 连接管理台：用户 / 系统两层视图，插件、技能、MCP 与智能体各自成页——启停、更新、卸载、搜同款与连通测试。兼容 DSH 0.2.2-rc.5 与 0.3.0-rc.2。",
   "license": "MIT",
   "author": "chendaxian78",
   "repository": {
@@ -56,6 +56,6 @@
   "scripts": {
     "test": "node --test test/*.test.mjs"
   },
-  "descriptionZh": "DSH 连接管理台（默认网格 + 全中文简介 + 页面缓存）：更新按钮常驻、无新版置灰，绿标显示可更新版本；启停为胶囊开关。",
+  "descriptionZh": "DSH 连接管理台（默认网格 + 全中文简介 + 页面缓存）：兼容 0.2.2-rc.5 与 0.3.0-rc.2；更新按钮常驻、无新版置灰，绿标显示可更新版本；启停为胶囊开关。",
   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzExMTgyNyIvPjxwYXRoIGQ9Ik0yMCAyMiBMMzIgNDIgTDQ0IDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMiIgcj0iNSIgZmlsbD0iIzYwYTVmYSIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iMjIiIHI9IjUiIGZpbGw9IiNhNzhiZmEiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQyIiByPSI1IiBmaWxsPSIjMzRkMzk5Ii8+PC9zdmc+"
 }

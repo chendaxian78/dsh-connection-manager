@@ -13,7 +13,7 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 |---|---|---|
 | ![用户插件](docs/screenshots/user-grid.png) | ![系统内置插件](docs/screenshots/system-grid.png) | ![用户技能](docs/screenshots/user-skills-grid.png) |
 
-截图来自 DSH `0.2.2-rc.5`、1440 px 宽、中文界面。当前所在层与子页记在 `localStorage`，下次打开还在原处；切换作用域时若同一类型存在，就停在那个类型上，方便对照。
+截图来自 1440 px 宽、中文界面；0.2.2-rc.5 与 0.3.0-rc.2 的布局一致。当前所在层与子页记在 `localStorage`，下次打开还在原处；切换作用域时若同一类型存在，就停在那个类型上，方便对照。
 
 ## 跨类型搜索
 
@@ -35,7 +35,7 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 | 用户 | 技能 | 用户根与项目根的 `SKILL.md` |
 | 用户 | MCP | 用户 Settings 补丁里配置的服务器 |
 | 用户 | 智能体 | 自己声明、带名字的 Agent 预设 |
-| 系统 | 内置插件 | 构成 DSH 本身的 24 个 bundle（8 核心 / 16 可选） |
+| 系统 | 内置插件 | 构成 DSH 本身的官方 bundle（0.3.0 为 29 个，核心锁定、可选可停用） |
 | 系统 | 技能 | 安装自带的虚拟技能 / 包内技能，只读 |
 | 系统 | MCP | 安装自带或插件注册的服务器，只读，只能测连通 |
 | 系统 | 智能体 | 安装自带的 standard / ptc / minimal / cordis |
@@ -61,7 +61,7 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 每张卡仍然只有图标、名字、一句话说明和动作；列表视图约 53 px，长名与长简介单行省略。
 
-顶部有「列表 / 网格」切换，**默认网格**；选择记在 `localStorage`（`dsh-plugin-console:layout:v2`），重启 DSH 后仍保持。网格视图按 `minmax(310px, 1fr)` 自适应 2–3 列：图标与名称在左上，简介最多两行，动作统一落到底部；24 个内置插件一屏能扫到 9–12 个。
+顶部有「列表 / 网格」切换，**默认网格**；选择记在 `localStorage`（`dsh-plugin-console:layout:v2`），重启 DSH 后仍保持。网格视图按 `minmax(310px, 1fr)` 自适应 2–3 列：图标与名称在左上，简介最多两行，动作统一落到底部；内置插件一屏能扫到 9–12 个。
 
 ## 中文简介与图标
 
@@ -96,10 +96,21 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.6.tgz`，然后：
+当前版本 `0.7.7`，已在 **DSH 0.3.0-rc.2** 与 **0.2.2-rc.5** 上实测。
+
+DSH 0.3.0 起 Web 界面是独立 profile（`web`），插件装进这个 profile：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.6.tgz
+npx -y @deepseek-ai/dsh@0.3.0-rc.2 plugin --profile web add ./dsh-connection-manager-0.7.7.tgz
+npx -y @deepseek-ai/dsh@0.3.0-rc.2 web --port 3099 --no-open
+```
+
+> 0.3.0 的自定义 profile 默认只有 `@deepseek-ai/dsh-base`，没有 Web 服务。若把插件装进自定义 profile，必须在它的 `package.json` → `dsh.profile.bundles` 里同时保留 `@deepseek-ai/dsh-web-app`，否则插件会停在 `pending (waiting for service: webServer)`，页面不会出现入口。
+
+DSH 0.2.2 及更早版本：
+
+```bash
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.7.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
@@ -109,14 +120,37 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 git clone https://github.com/chendaxian78/dsh-connection-manager.git
 cd dsh-connection-manager
 npm pack
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.6.tgz
 ```
 
-要求 DSH `0.2.2-rc.5`、Node ≥ 24.9。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
+要求 Node ≥ 24.9（DSH 0.3.0 自身要求 `^24.22.3 || >=26.13.1`）。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
 
 旧包名 `dsh-plugin-console` 与 npm 上他人项目重名，从 0.6.0 起改为 `dsh-connection-manager`；升级时先移除旧包，再把 profile `dsh.profile.bundles` 里的旧名替换成新名。
 
-## 实测（0.2.2-rc.5 / Node 24.23.0 / 1440×1024 / zh-CN）
+## 版本兼容
+
+| DSH 客户端 | 状态 | 说明 |
+|---|---|---|
+| `0.3.0-rc.2` | ✅ 已验证 | 安装校验、侧栏入口、两层四类子页、插件启停/更新/卸载、技能往返、MCP 删除/识别、系统内置 29 bundle |
+| `0.2.2-rc.5` | ✅ 已验证 | 原有支持面不变 |
+| `< 0.2.2-rc.5` | 未验证 | 可能缺少 `sidebar.panellist` 槽位或 PluginManager 方法 |
+
+0.3.0 的 profile 组合方式变化：`dsh.profile.bundles` 按顺序叠加补丁，Web 能力来自 `@deepseek-ai/dsh-web-app`。连接管理台本身仍是 `dsh.bundle.patch`，安装时新版 CLI 会解析 `cordis.patch.yml` 并校验包结构；本包的补丁为无 BOM 的标准 YAML，已通过该校验。
+
+## 实测（0.3.0-rc.2 / Node 24.23.0 / 1440×1024 / zh-CN）
+
+| 项目 | 结果 |
+|---|---|
+| 安装 | `dsh plugin --profile <web-profile> add` 通过 0.3.0 的包校验，loader 行正常激活，无 `duplicate loader entry id` |
+| 两层计数 | 用户 2 插件 / 1 技能 / 2 MCP / 1 智能体；系统 29 插件 / 3 技能 / 0 MCP / 4 智能体 |
+| 系统插件 | 29 个 bundle（0.3.0 新增 cua-mcp 等）；核心锁定、可选可停用，简介中文 |
+| 插件更新 | `dsh-better-sidebar 0.35.0 → 0.35.1`：绿标「可更新 0.35.1」→ 确认 → 更新中 → 完成，绿色结果条可见 |
+| 插件启停 | `setBundleEnabled` 停用/恢复成功，profile 清单同步 |
+| 插件卸载 | `removeBundle` 成功，卡从清单消失，profile `package.json` 同步移除 |
+| 技能往返 | `demo-notes` 停用 → 停放目录 → 启用回原位，内容不变 |
+| MCP | `fs-notes`、`team-wiki` 识别为中文简介；删除 `team-wiki` 后 `cordis.patch.yml` 同步清理 |
+| 单测 | 40/40 |
+
+## 历史实测（0.2.2-rc.5）
 
 | 项目 | 结果 |
 |---|---|
@@ -127,7 +161,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connecti
 | MCP 往返 | `fs-notes` 启用（连接中）→ 停用（已停用）；启停、重启、删除只在用户层，系统层只留测试 |
 | 智能体 | `standard → minimal → standard` 默认切换成功并还原 |
 | 作用域记忆 | 切到系统后刷新，仍停在系统；`localStorage` 记录 `system / builtin` |
-| 单测 | 39/39（技能 frontmatter 与 icon、MCP 状态/base-user 归属/icon、Agent 默认/行组成/icon、内置隔离、市场双形态、搜索评分与类型跳转、中文简介种子与覆盖文件、MCP 命令识别） |
+| 单测 | 39/39 |
 
 ## 已知局限
 
@@ -141,7 +175,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connecti
 ## 开发
 
 ```bash
-npm test    # node --test；39 个用例
+npm test    # node --test；40 个用例
 ```
 
 `lib/index.js` 扫描与能力面路由，`lib/manage.js` 插件管理读模型与快照，`lib/connections.js` 技能 / MCP / 智能体清单、归属判定与写入口，`lib/client.js` 两层 UI、侧栏入口与搜索面板，`lib/search.js` 名称索引与类型跳转。无构建步骤。

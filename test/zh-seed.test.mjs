@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ZH_SEED, mcpHint, readZhOverrides, zhDictionary } from "../lib/zh-seed.js";
+import { ZH_SEED, mcpFallback, mcpHint, readZhOverrides, zhDictionary } from "../lib/zh-seed.js";
 
 function profileWith(file, body) {
   const dir = mkdtempSync(join(tmpdir(), "dsh-zh-"));
@@ -42,4 +42,13 @@ test("mcp hints cover the official servers and stay null for unknown ones", () =
   assert.match(mcpHint("search", "npx", ["-y", "@modelcontextprotocol/server-brave-search"]), /搜索/);
   assert.equal(mcpHint("team-wiki", null, []), null);
   assert.equal(mcpHint("", "node", ["custom.js"]), null);
+});
+
+
+test("mcp fallback is Chinese for every transport shape", () => {
+  assert.match(mcpFallback("stdio"), /本机 MCP/);
+  assert.match(mcpFallback("streamable-http"), /远程 MCP/);
+  assert.match(mcpFallback("sse"), /远程 MCP/);
+  assert.equal(mcpFallback(null), "由插件注册的 MCP 服务。");
+  assert.match(mcpFallback(undefined), /MCP/);
 });

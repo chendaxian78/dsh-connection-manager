@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.7 — 兼容 DSH 0.3.0-rc.2
+
+- 在 DSH `0.3.0-rc.2` 上完成安装与功能验证：新版 CLI 的 bundle 校验、`web` profile 组合、`pluginManager` 的启停/更新/卸载、技能停放/恢复、MCP 删除全部通过。
+- 安装说明按 0.3.0 改写：插件装进 `web` profile；自定义 profile 必须保留 `@deepseek-ai/dsh-web-app`，否则只会停在 `pending (waiting for service: webServer)`。
+- 继续支持 `0.2.2-rc.5`；两版共用同一份 `dsh.bundle.patch` 与客户端 bundle。
+- MCP 服务在命令指纹识别不到时，API 也返回中文兜底（本机 / 远程 HTTP / 插件注册），不再返回 `null`。
+- README 增加版本兼容表与 0.3.0 实测记录；单测 40/40。
+
+
 ## 0.7.6 — 更新按钮常驻置灰 + 胶囊开关
 
 - 更新按钮不再隐藏：有新版为主按钮，无新版置灰不可点；点击仍先确认版本与快照。
