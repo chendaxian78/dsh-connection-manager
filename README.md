@@ -68,6 +68,7 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 - **简介顺序**：市场目录的中文简介 → 包内 `descriptionZh` → 种子词典 / profile 覆盖 → 内置中文词典 → 包自带中文简介。**卡片只显示中文**：英文原文不再当简介用，只保留在悬浮提示里；实在没有中文时显示「暂无中文简介」。
 - **种子词典**：`lib/zh-seed.js` 内置常见市场插件（dshmarket、better-sidebar、context、cost-meter、pet、prompt-forge-plus 等）的中文简介，市场目录那 22 MB 还没下载完也能立刻显示中文。
 - **profile 覆盖**：在 `<profile>/.plugin-console/zh.json` 写 `{"名称": "中文简介"}`，插件与 MCP 都能覆盖，优先于种子词典，改完刷新即生效，不用重启。
+- **页面缓存**：重开「连接管理」时先用上次的数据渲染，再在后台静默刷新；访问过的子页会恢复，同一份 `/connections/overview` 只发一次请求。刷新失败保留旧内容，不清空页面。
 - **MCP 卡片**：同样只显示中文简介。常见服务按命令指纹识别；识别不了就写「本机 MCP 服务」「远程 MCP 服务」「由插件注册的 MCP 服务」。启动命令、URL 与路径不再上卡片。
 - **图标顺序**：市场目录 `icon` → 包内 `icon` → 字母/首字兜底。市场图标只在非「同名包」时借用；本地 tgz / link 安装不会显示别人的图标。图标地址限定 `http(s)` 或 `data:image/*`，加载失败自动退回字母块。
 
@@ -93,10 +94,10 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.3.tgz`，然后：
+从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.4.tgz`，然后：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.3.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.4.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
@@ -106,7 +107,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 git clone https://github.com/chendaxian78/dsh-connection-manager.git
 cd dsh-connection-manager
 npm pack
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.3.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.4.tgz
 ```
 
 要求 DSH `0.2.2-rc.5`、Node ≥ 24.9。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
