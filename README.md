@@ -61,7 +61,7 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 每张卡仍然只有图标、名字、一句话说明和动作；列表视图约 53 px，长名与长简介单行省略。
 
-顶部有「列表 / 网格」切换，选择记在 `localStorage`（`dsh-plugin-console:layout`），重启 DSH 后仍保持。网格视图按 `minmax(310px, 1fr)` 自适应 2–3 列：图标与名称在左上，简介最多两行，动作统一落到底部；24 个内置插件一屏能扫到 9–12 个。
+顶部有「列表 / 网格」切换，**默认网格**；选择记在 `localStorage`（`dsh-plugin-console:layout:v2`），重启 DSH 后仍保持。网格视图按 `minmax(310px, 1fr)` 自适应 2–3 列：图标与名称在左上，简介最多两行，动作统一落到底部；24 个内置插件一屏能扫到 9–12 个。
 
 ## 中文简介与图标
 
@@ -92,10 +92,10 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.1.tgz`，然后：
+从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.2.tgz`，然后：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.1.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.2.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
@@ -105,7 +105,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 git clone https://github.com/chendaxian78/dsh-connection-manager.git
 cd dsh-connection-manager
 npm pack
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.1.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.2.tgz
 ```
 
 要求 DSH `0.2.2-rc.5`、Node ≥ 24.9。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
