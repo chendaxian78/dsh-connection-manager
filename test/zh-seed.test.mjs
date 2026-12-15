@@ -1,0 +1,38 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { ZH_SEED, readZhOverrides, zhDictionary } from "../lib/zh-seed.js";
+
+function profileWith(file, body) {
+  const dir = mkdtempSync(join(tmpdir(), "dsh-zh-"));
+  mkdirSync(join(dir, ".plugin-console"), { recursive: true });
+  writeFileSync(join(dir, ".plugin-console", file), body, "utf8");
+  return { dir };
+}
+
+test("seed covers the market plugins seen in the wild", () => {
+  for (const name of ["dshmarket", "dsh-better-sidebar", "dsh-context", "dsh-cost-meter", "dsh-pet", "dsh-prompt-forge-plus"]) {
+    assert.match(ZH_SEED[name], /[\u3400-\u9fff]/, `${name} should have a Chinese seed`);
+  }
+});
+
+test("no profile means no overrides", () => {
+  assert.deepEqual(readZhOverrides(null), {});
+});
+
+test("override file wins over the seed", () => {
+  const profile = profileWith("zh.json", JSON.stringify({ dshpet: "忽略", "dsh-pet": "自定义中文简介" }));
+  const dict = zhDictionary(profile);
+  assert.equal(dict["dsh-pet"], "自定义中文简介");
+  assert.match(dict["dshmarket"], /[\u3400-\u9fff]/);
+  rmSync(profile.dir, { recursive: true, force: true });
+});
+
+test("broken override file degrades to the seed", () => {
+  const profile = profileWith("zh.json", "{not json");
+  assert.deepEqual(readZhOverrides(profile), {});
+  assert.match(zhDictionary(profile)["dshmarket"], /[\u3400-\u9fff]/);
+  rmSync(profile.dir, { recursive: true, force: true });
+});

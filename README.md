@@ -65,7 +65,9 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 中文简介与图标
 
-- **简介顺序**：市场目录的中文简介 → 包内 `descriptionZh` → 内置中文词典 → 包自带简介。系统内置的 24 个 bundle 和 4 个 office 技能全部有中文文案；用户插件如果只提供英文简介，会保留原文，不机器翻译。
+- **简介顺序**：市场目录的中文简介 → 包内 `descriptionZh` → 种子词典 / profile 覆盖 → 内置中文词典 → 包自带中文简介。**卡片只显示中文**：英文原文不再当简介用，只保留在悬浮提示里；实在没有中文时显示「暂无中文简介」。
+- **种子词典**：`lib/zh-seed.js` 内置常见市场插件（dshmarket、better-sidebar、context、cost-meter、pet、prompt-forge-plus 等）的中文简介，市场目录那 22 MB 还没下载完也能立刻显示中文。
+- **profile 覆盖**：在 `<profile>/.plugin-console/zh.json` 写 `{"包名": "中文简介"}`，优先于种子词典，改完刷新即生效，不用重启。
 - **图标顺序**：市场目录 `icon` → 包内 `icon` → 字母/首字兜底。市场图标只在非「同名包」时借用；本地 tgz / link 安装不会显示别人的图标。图标地址限定 `http(s)` 或 `data:image/*`，加载失败自动退回字母块。
 
 ## 写操作落到哪
@@ -84,16 +86,16 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 与 DSH 市场目录对齐
 
-卡片上的标题、简介、分类、星标与「市场页」链接来自 DSH 市场目录，兼容社区目录 `awesome-dsh-plugin/plugins.json` 与 format-1 索引。连接键 npm 名优先，git 仓库分组兜底；本地 tgz / link 安装遇同名条目只标「同名包在市场」，不借他人简介与星标。
+卡片上的标题、简介、分类、星标与「市场页」链接来自 DSH 市场目录，兼容社区目录 `awesome-dsh-plugin/plugins.json` 与 format-1 索引。连接键 npm 名优先，git 仓库分组兜底；本地 tgz / link 安装遇同名条目只借中文简介、不借图标与星标。
 
 目录只装饰、不决策：加载失败退回包自带简介；首次约 22 MB，归一化后存进 profile 的 `.plugin-console/catalog-index.json`（约 6.9 MB），24 小时内复用。搜同款先按市场分类 + 下载量，目录不可用退回 npm registry，最多 8 条，不安装任何东西。
 
 ## 安装
 
-从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.0.tgz`，然后：
+从 [Releases](https://github.com/chendaxian78/dsh-connection-manager/releases) 下载 `dsh-connection-manager-0.7.1.tgz`，然后：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.0.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.1.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
@@ -103,7 +105,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 git clone https://github.com/chendaxian78/dsh-connection-manager.git
 cd dsh-connection-manager
 npm pack
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.0.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.1.tgz
 ```
 
 要求 DSH `0.2.2-rc.5`、Node ≥ 24.9。行 id 固定 `plugin-console`：**不要**改成 `plugin-manager`，官方 `dsh-base` 已占该 id，重复会让 profile 起不来。
@@ -121,7 +123,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connecti
 | MCP 往返 | `fs-notes` 启用（连接中）→ 停用（已停用）；启停、重启、删除只在用户层，系统层只留测试 |
 | 智能体 | `standard → minimal → standard` 默认切换成功并还原 |
 | 作用域记忆 | 切到系统后刷新，仍停在系统；`localStorage` 记录 `system / builtin` |
-| 单测 | 34/34（技能 frontmatter 与 icon、MCP 状态/base-user 归属/icon、Agent 默认/行组成/icon、内置隔离、市场双形态、搜索评分与类型跳转） |
+| 单测 | 38/38（技能 frontmatter 与 icon、MCP 状态/base-user 归属/icon、Agent 默认/行组成/icon、内置隔离、市场双形态、搜索评分与类型跳转、中文简介种子与覆盖文件） |
 
 ## 已知局限
 
@@ -135,7 +137,7 @@ npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connecti
 ## 开发
 
 ```bash
-npm test    # node --test；34 个用例
+npm test    # node --test；38 个用例
 ```
 
 `lib/index.js` 扫描与能力面路由，`lib/manage.js` 插件管理读模型与快照，`lib/connections.js` 技能 / MCP / 智能体清单、归属判定与写入口，`lib/client.js` 两层 UI、侧栏入口与搜索面板，`lib/search.js` 名称索引与类型跳转。无构建步骤。
