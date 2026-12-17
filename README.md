@@ -96,12 +96,12 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-当前版本 `0.7.7`，已在 **DSH 0.3.0-rc.2** 与 **0.2.2-rc.5** 上实测。
+当前版本 `0.7.8`，已在 **DSH 0.3.0-rc.2** 与 **0.2.2-rc.5** 上实测。
 
 DSH 0.3.0 起 Web 界面是独立 profile（`web`），插件装进这个 profile：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.3.0-rc.2 plugin --profile web add ./dsh-connection-manager-0.7.7.tgz
+npx -y @deepseek-ai/dsh@0.3.0-rc.2 plugin --profile web add ./dsh-connection-manager-0.7.8.tgz
 npx -y @deepseek-ai/dsh@0.3.0-rc.2 web --port 3099 --no-open
 ```
 
@@ -110,7 +110,7 @@ npx -y @deepseek-ai/dsh@0.3.0-rc.2 web --port 3099 --no-open
 DSH 0.2.2 及更早版本：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.7.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.8.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 

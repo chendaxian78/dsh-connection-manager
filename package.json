@@ -1,6 +1,6 @@
 {
   "name": "dsh-connection-manager",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "DSH 连接管理台：用户 / 系统两层视图，插件、技能、MCP 与智能体各自成页——启停、更新、卸载、搜同款与连通测试。兼容 DSH 0.2.2-rc.5 与 0.3.0-rc.2。",
   "license": "MIT",
   "author": "chendaxian78",
