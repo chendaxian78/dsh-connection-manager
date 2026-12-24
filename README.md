@@ -13,7 +13,7 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 |---|---|---|
 | ![用户插件](docs/screenshots/user-grid.png) | ![系统内置插件](docs/screenshots/system-grid.png) | ![用户技能](docs/screenshots/user-skills-grid.png) |
 
-截图来自 1440 px 宽、中文界面；0.2.2-rc.5 与 0.3.0-rc.2 的布局一致。当前所在层与子页记在 `localStorage`，下次打开还在原处；切换作用域时若同一类型存在，就停在那个类型上，方便对照。
+截图来自 1440 px 宽、中文界面；0.2.2-rc.5、0.3.0-rc.2 与 0.3.0-rc.4 的布局一致。当前所在层与子页记在 `localStorage`，下次打开还在原处；切换作用域时若同一类型存在，就停在那个类型上，方便对照。
 
 ## 跨类型搜索
 
@@ -96,13 +96,13 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-当前版本 `0.7.9`，已在 **DSH 0.3.0-rc.2** 与 **0.2.2-rc.5** 上实测。
+当前版本 `0.7.10`，已在 **DSH 0.3.0-rc.4**、**0.3.0-rc.2** 与 **0.2.2-rc.5** 上实测。
 
 DSH 0.3.0 起 Web 界面是独立 profile（`web`），插件装进这个 profile：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.3.0-rc.2 plugin --profile web add ./dsh-connection-manager-0.7.9.tgz
-npx -y @deepseek-ai/dsh@0.3.0-rc.2 web --port 3099 --no-open
+npx -y @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile web add ./dsh-connection-manager-0.7.10.tgz
+npx -y @deepseek-ai/dsh@0.3.0-rc.4 web --port 3099 --no-open
 ```
 
 > 0.3.0 的自定义 profile 默认只有 `@deepseek-ai/dsh-base`，没有 Web 服务。若把插件装进自定义 profile，必须在它的 `package.json` → `dsh.profile.bundles` 里同时保留 `@deepseek-ai/dsh-web-app`，否则插件会停在 `pending (waiting for service: webServer)`，页面不会出现入口。
@@ -110,7 +110,7 @@ npx -y @deepseek-ai/dsh@0.3.0-rc.2 web --port 3099 --no-open
 DSH 0.2.2 及更早版本：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.9.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.10.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
@@ -130,6 +130,7 @@ npm pack
 
 | DSH 客户端 | 状态 | 说明 |
 |---|---|---|
+| `0.3.0-rc.4` | ✅ 已验证 | 与 rc.2 同一套校验全部通过；系统内置 29 bundle 均为 0.3.0-rc.4 |
 | `0.3.0-rc.2` | ✅ 已验证 | 安装校验、侧栏入口、两层四类子页、插件启停/更新/卸载、技能往返、MCP 删除/识别、系统内置 29 bundle |
 | `0.2.2-rc.5` | ✅ 已验证 | 原有支持面不变 |
 | `< 0.2.2-rc.5` | 未验证 | 可能缺少 `sidebar.panellist` 槽位或 PluginManager 方法 |
