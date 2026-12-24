@@ -54,22 +54,22 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 | 类型 | 用户层 | 系统层 |
 |---|---|---|
-| 插件 | 卸载、更新、启停、搜同款 | 只有启停；每次确认，核心 bundle 手打包名，改前快照 |
+| 插件 | 搜同款、更新、卸载、启停 | 只有启停；每次确认，核心 bundle 手打包名，改前快照 |
 | 技能 | 启用 / 停用 | 无动作，标「内置 · 只读」 |
 | MCP | 启停、重启、测试、删除 | 只有测试 |
 | 智能体 | 设为默认、详情 | 设为默认、详情；预设本身与行组成只读 |
 
-每张卡仍然只有图标、名字、一句话说明和动作；列表视图约 53 px，长名与长简介单行省略。
+每张卡只有图标、名字、一句话说明和动作；列表视图约 53 px，长名与长简介单行省略。
 
-顶部有「列表 / 网格」切换，**默认网格**；选择记在 `localStorage`（`dsh-plugin-console:layout:v2`），重启 DSH 后仍保持。网格视图按 `minmax(310px, 1fr)` 自适应 2–3 列：图标与名称在左上，简介最多两行，动作统一落到底部；内置插件一屏能扫到 9–12 个。
+顶部有「列表 / 网格」切换，**默认网格**；选择记在 `localStorage`（`dsh-plugin-console:layout:v2`），重启 DSH 后仍保持。网格视图按 `minmax(310px, 1fr)` 自适应 2–3 列：图标与名称在左上，启用胶囊开关在右上角，简介最多两行，动作统一落到底部并按「搜同款 → 更新 → 卸载」排列；内置插件一屏能扫到 9–12 个。
 
 ## 中文简介与图标
 
 - **简介顺序**：市场目录的中文简介 → 包内 `descriptionZh` → 种子词典 / profile 覆盖 → 内置中文词典 → 包自带中文简介。**卡片只显示中文**：英文原文不再当简介用，只保留在悬浮提示里；实在没有中文时显示「暂无中文简介」。
 - **种子词典**：`lib/zh-seed.js` 内置常见市场插件（dshmarket、better-sidebar、context、cost-meter、pet、prompt-forge-plus 等）的中文简介，市场目录那 22 MB 还没下载完也能立刻显示中文。
 - **profile 覆盖**：在 `<profile>/.plugin-console/zh.json` 写 `{"名称": "中文简介"}`，插件与 MCP 都能覆盖，优先于种子词典，改完刷新即生效，不用重启。
-- **更新**：更新按钮常驻——npm 最新版更高时为主按钮并显示绿色「可更新 x.y.z」标；没有新版时按钮置灰不可点。点击先确认版本与快照，确认后按钮变为「更新中…」。
-- **启停**：插件、内置、技能、MCP 统一用胶囊开关，状态与开关位置一致。
+- **更新**：更新按钮常驻——npm 最新版更高时按钮显示绿色文字「可更新」并带绿色「可更新 x.y.z」标；没有新版时为置灰不可点的「更新」。点击先确认版本与快照，确认后按钮变为「更新中…」。
+- **启停**：插件、内置、技能、MCP 统一用胶囊开关，固定在卡片右上角（列表视图在最右端）。
 - **页面缓存**：重开「连接管理」时先用上次的数据渲染，再在后台静默刷新；访问过的子页会恢复，同一份 `/connections/overview` 只发一次请求。刷新失败保留旧内容，不清空页面。
 - **MCP 卡片**：同样只显示中文简介。常见服务按命令指纹识别；识别不了就写「本机 MCP 服务」「远程 MCP 服务」「由插件注册的 MCP 服务」。启动命令、URL 与路径不再上卡片。
 - **图标顺序**：市场目录 `icon` → 包内 `icon` → 字母/首字兜底。市场图标只在非「同名包」时借用；本地 tgz / link 安装不会显示别人的图标。图标地址限定 `http(s)` 或 `data:image/*`，加载失败自动退回字母块。
@@ -96,12 +96,12 @@ DSH（DeepSeek Harness）的**连接管理台**：插件、技能、MCP 服务�
 
 ## 安装
 
-当前版本 `0.7.8`，已在 **DSH 0.3.0-rc.2** 与 **0.2.2-rc.5** 上实测。
+当前版本 `0.7.9`，已在 **DSH 0.3.0-rc.2** 与 **0.2.2-rc.5** 上实测。
 
 DSH 0.3.0 起 Web 界面是独立 profile（`web`），插件装进这个 profile：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.3.0-rc.2 plugin --profile web add ./dsh-connection-manager-0.7.8.tgz
+npx -y @deepseek-ai/dsh@0.3.0-rc.2 plugin --profile web add ./dsh-connection-manager-0.7.9.tgz
 npx -y @deepseek-ai/dsh@0.3.0-rc.2 web --port 3099 --no-open
 ```
 
@@ -110,7 +110,7 @@ npx -y @deepseek-ai/dsh@0.3.0-rc.2 web --port 3099 --no-open
 DSH 0.2.2 及更早版本：
 
 ```bash
-npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.8.tgz
+npx -y @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile <profile> add ./dsh-connection-manager-0.7.9.tgz
 npx -y @deepseek-ai/dsh@0.2.2-rc.5 --profile <profile> --port 3099 --no-open
 ```
 
